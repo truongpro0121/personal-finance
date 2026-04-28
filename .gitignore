@@ -1,0 +1,7 @@
+node_modules/
+*.db
+*.sqlite
+*.sqlite3
+*.zip
+.env
+npm-debug.log*

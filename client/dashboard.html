@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finance Tracker Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body onload="loadDashboard()">
+  <div class="page-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Dashboard</p>
+        <h1>Finance Tracker</h1>
+        <p id="userEmailLabel" class="subtitle small"></p>
+      </div>
+      <button class="secondary-btn" onclick="logout()">Logout</button>
+    </header>
+
+    <section class="summary-grid">
+      <div class="summary-card">
+        <p class="card-label">Total Income</p>
+        <h2 id="income">$0.00</h2>
+      </div>
+      <div class="summary-card">
+        <p class="card-label">Total Expense</p>
+        <h2 id="expense">$0.00</h2>
+      </div>
+      <div class="summary-card">
+        <p class="card-label">Balance</p>
+        <h2 id="balance">$0.00</h2>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <div class="card">
+        <h2>Add Transaction</h2>
+        <div class="form-grid">
+          <input type="number" id="amount" placeholder="Amount" step="0.01" />
+          <select id="type">
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+          <input type="text" id="category" placeholder="Category" />
+          <input type="date" id="date" />
+          <input type="text" id="note" placeholder="Note (optional)" class="full-width" />
+        </div>
+        <button class="primary-btn" onclick="addTransaction()">Add Transaction</button>
+        <p id="dashboardMessage" class="message"></p>
+      </div>
+
+      <div class="card">
+        <h2>Filters</h2>
+        <div class="form-grid">
+          <select id="filterType">
+            <option value="">All types</option>
+            <option value="income">Income only</option>
+            <option value="expense">Expense only</option>
+          </select>
+          <input type="text" id="filterCategory" placeholder="Category contains..." />
+        </div>
+        <button class="secondary-btn" onclick="applyFilters()">Apply Filters</button>
+        <button class="ghost-btn" onclick="clearFilters()">Clear</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>Monthly Overview</h2>
+        <p class="muted">Income vs expense by month</p>
+      </div>
+      <div id="chart" class="chart"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>Transaction History</h2>
+        <p class="muted">Your newest entries appear first.</p>
+      </div>
+      <div id="emptyState" class="empty-state hidden">No transactions yet.</div>
+      <div id="transactionList" class="transaction-list"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

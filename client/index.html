@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finance Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-wrapper">
+    <div class="hero-card">
+      <p class="eyebrow">Portfolio Project</p>
+      <h1>Personal Finance Tracker</h1>
+      <p class="subtitle">Track income, expenses, and monthly balance in a clean full-stack web app.</p>
+      <div class="mini-points">
+        <span>Node.js</span>
+        <span>Express</span>
+        <span>SQLite</span>
+        <span>JavaScript</span>
+      </div>
+    </div>
+
+    <div class="auth-card">
+      <div class="tabs">
+        <button class="tab active" id="showLoginBtn" onclick="showTab('login')">Login</button>
+        <button class="tab" id="showRegisterBtn" onclick="showTab('register')">Register</button>
+      </div>
+
+      <div id="loginPanel">
+        <h2>Welcome back</h2>
+        <input type="email" id="loginEmail" placeholder="Email" />
+        <input type="password" id="loginPassword" placeholder="Password" />
+        <button class="primary-btn" onclick="login()">Login</button>
+      </div>
+
+      <div id="registerPanel" class="hidden">
+        <h2>Create account</h2>
+        <input type="email" id="registerEmail" placeholder="Email" />
+        <input type="password" id="registerPassword" placeholder="Password (min 6 characters)" />
+        <button class="primary-btn" onclick="register()">Register</button>
+      </div>
+
+      <p id="message" class="message"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

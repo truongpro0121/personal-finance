@@ -1,0 +1,14 @@
+{
+  "name": "finance-tracker-upgraded",
+  "version": "1.1.0",
+  "description": "Upgraded personal finance tracker",
+  "main": "server/app.js",
+  "scripts": {
+    "start": "node server/app.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "express": "^4.19.2",
+    "sqlite3": "^5.1.7"
+  }
+}
